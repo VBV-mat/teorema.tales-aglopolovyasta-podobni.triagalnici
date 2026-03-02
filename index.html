@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Теорема на Талес. Свойство на ъглополовящите. Подобни триъгълници.</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Source+Sans+3:wght@400;600&display=swap');
+
+        :root {
+            --bg-main: #f0f2f5; --bg-card: #ffffff; --text-main: #1a1a2e; --text-muted: #6b7280;
+            --accent: #1d4ed8; --accent-light: #dbeafe; --border: #e2e8f0;
+            --input-bg: #f8fafc; --input-text: #1e3a8a; --input-border: #cbd5e1;
+            --shadow: rgba(29,78,216,0.08); --shadow-md: rgba(0,0,0,0.1);
+            --svg-line: #334155; --svg-fill-light: #f1f5f9;
+            --success-bg: #dcfce7; --success-text: #166534; --success-border: #86efac;
+            --error-bg: #fee2e2; --error-text: #991b1b; --error-border: #fca5a5;
+            --warn-bg: #fef3c7; --warn-text: #92400e;
+            --orange: #ea580c;
+        }
+
+        [data-theme="dark"] {
+            --bg-main: #0f172a; --bg-card: #1e293b; --text-main: #e2e8f0; --text-muted: #94a3b8;
+            --accent: #60a5fa; --accent-light: #1e3a5f; --border: #334155;
+            --input-bg: #0f172a; --input-text: #93c5fd; --input-border: #475569;
+            --shadow: rgba(0,0,0,0.4); --shadow-md: rgba(0,0,0,0.5);
+            --svg-line: #94a3b8; --svg-fill-light: #1e293b;
+            --success-bg: #14532d; --success-text: #86efac; --success-border: #166534;
+            --error-bg: #450a0a; --error-text: #fca5a5; --error-border: #991b1b;
+            --warn-bg: #451a03; --warn-text: #fde68a;
+            --orange: #fb923c;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Source Sans 3', 'Segoe UI', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.7;
+            padding: 20px;
+            transition: background 0.4s, color 0.4s;
+        }
+
+        .container {
+            max-width: 920px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            padding: 40px 45px;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px var(--shadow);
+            position: relative;
+        }
+
+        .theme-toggle {
+            position: absolute; top: 20px; right: 20px;
+            background: var(--accent-light); border: none; border-radius: 50%;
+            width: 42px; height: 42px; cursor: pointer; font-size: 20px;
+            display: flex; align-items: center; justify-content: center;
+            transition: 0.3s; box-shadow: 0 2px 8px var(--shadow);
+        }
+        .theme-toggle:hover { transform: rotate(20deg) scale(1.1); }
+
+        h1 {
+            font-family: 'Playfair Display', Georgia, serif;
+            color: var(--accent); text-align: center;
+            border-bottom: 3px solid var(--accent-light);
+            padding-bottom: 15px; margin-bottom: 10px; font-size: 1.9em;
+        }
+
+        /* INTRO */
+        .student-info { text-align: center; margin: 25px 0; font-size: 1.05em; }
+        .info-input {
+            border: none; border-bottom: 2px solid var(--input-border);
+            background: transparent; padding: 5px 8px; font-size: 1em;
+            color: var(--accent); font-weight: 600; outline: none;
+            text-align: center; transition: 0.3s;
+            font-family: 'Source Sans 3', sans-serif;
+        }
+        .info-input:focus { border-bottom-color: var(--accent); }
+
+        .intro-note {
+            background: var(--accent-light); border-left: 4px solid var(--accent);
+            border-radius: 8px; padding: 14px 18px;
+            color: var(--text-main); font-size: 0.97em; margin-bottom: 25px;
+        }
+
+        /* PROGRESS */
+        .progress-bar-wrap {
+            margin-bottom: 22px;
+            display: flex; align-items: center; gap: 12px;
+        }
+        .progress-label { font-weight: 600; color: var(--text-muted); font-size: 0.9em; white-space: nowrap; }
+        .progress-track {
+            flex: 1; height: 8px; background: var(--border);
+            border-radius: 999px; overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%; background: linear-gradient(90deg, var(--accent), #06b6d4);
+            border-radius: 999px; transition: width 0.5s ease;
+        }
+
+        /* TASK CARD */
+        .task-container { display: none; animation: fadeIn 0.4s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+        .task {
+            background: var(--bg-card); border: 1px solid var(--border);
+            padding: 28px; border-radius: 12px;
+            box-shadow: 0 4px 12px var(--shadow-md);
+            margin-bottom: 20px;
+            display: flex; flex-wrap: wrap;
+            justify-content: space-between; gap: 20px;
+        }
+        .task-content { flex: 1; min-width: 290px; }
+
+        .task-title {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-weight: 600; color: var(--accent); font-size: 1.15em;
+            display: block; margin-bottom: 14px;
+            border-left: 4px solid var(--orange); padding-left: 10px;
+        }
+
+        .svg-container {
+            width: 240px; text-align: center;
+            background: var(--svg-fill-light); border: 1px solid var(--border);
+            border-radius: 10px; padding: 12px;
+            display: flex; align-items: center; justify-content: center;
+            min-height: 160px;
+        }
+        svg { max-width: 100%; height: auto; }
+        svg text { font-family: 'Source Sans 3', sans-serif; font-style: italic; fill: var(--text-main); }
+
+        /* INPUTS */
+        .answer-input {
+            border: 2px solid var(--input-border); border-radius: 6px;
+            padding: 5px 7px; width: 68px; text-align: center;
+            font-weight: 600; color: var(--input-text);
+            background-color: var(--input-bg); outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            font-size: 0.93em; margin: 0 3px;
+            font-family: 'Source Sans 3', sans-serif;
+        }
+        .answer-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-light); }
+        .input-large { width: 120px; }
+
+        .fraction-container { display: inline-flex; align-items: center; vertical-align: middle; margin: 4px 5px; }
+        .fraction { display: inline-flex; flex-direction: column; align-items: center; margin: 0 5px; }
+        .fraction .answer-input { margin: 2px 0; width: 58px; padding: 4px; }
+        .fraction-line { width: 100%; height: 2px; background-color: var(--text-main); margin: 3px 0; }
+        .fraction-static { display: inline-flex; flex-direction: column; align-items: center; margin: 0 5px; text-align: center; }
+        .fraction-static .fraction-line { width: 100%; }
+
+        /* STEPS */
+        .step-list { list-style-type: none; padding-left: 0; margin-top: 14px; }
+        .step-list li {
+            margin-bottom: 13px; padding: 10px 10px 10px 36px;
+            position: relative; background: var(--input-bg);
+            border-radius: 8px; border: 1px solid var(--border);
+        }
+        .step-list li:before {
+            content: '▶'; position: absolute; left: 10px; top: 11px;
+            color: var(--orange); font-size: 0.8em;
+        }
+
+        /* NAVIGATION BUTTONS */
+        .nav-buttons {
+            display: flex; gap: 12px; justify-content: center;
+            flex-wrap: wrap; margin-top: 20px;
+        }
+        .btn-action {
+            padding: 12px 28px; border: none; border-radius: 10px;
+            cursor: pointer; font-size: 1em; font-weight: 600;
+            transition: all 0.25s; font-family: 'Source Sans 3', sans-serif;
+            box-shadow: 0 4px 12px var(--shadow);
+        }
+        .btn-action:hover { transform: translateY(-2px); box-shadow: 0 6px 18px var(--shadow-md); }
+        .btn-next { background: var(--accent); color: white; }
+        .btn-prev { background: var(--bg-main); color: var(--text-main); border: 2px solid var(--border); }
+        .btn-prev:hover { border-color: var(--accent); color: var(--accent); }
+        .btn-finish { background: #16a34a; color: white; }
+        .btn-restart { background: var(--orange); color: white; margin: 20px auto; display: block; padding: 14px 32px; border-radius: 10px; border: none; cursor: pointer; font-size: 1em; font-weight: 600; font-family: 'Source Sans 3', sans-serif; }
+        .btn-print { display: none; margin: 0 auto 4px; background: #0f766e; color: #fff; border: none; border-radius: 10px; padding: 13px 30px; font-size: 1em; font-weight: 700; cursor: pointer; font-family: 'Source Sans 3', sans-serif; letter-spacing: 0.02em; transition: 0.2s; }
+        .btn-print:hover { background: #0d9488; transform: translateY(-1px); box-shadow: 0 4px 14px rgba(15,118,110,0.3); }
+
+        /* ── PRINT OVERLAY ── */
+        #print-overlay { display: none; }
+
+        @media print {
+            body > *:not(#print-overlay) { display: none !important; }
+            #print-overlay {
+                display: block !important;
+                font-family: 'Source Sans 3', 'Segoe UI', sans-serif;
+                color: #1a1a2e; font-size: 12pt; line-height: 1.6;
+            }
+            @page { margin: 1.5cm; }
+            .pr-header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 3px solid #1d4ed8; padding-bottom: 12px; margin-bottom: 18px; }
+            .pr-title { font-family: Georgia, serif; font-size: 14pt; color: #1d4ed8; line-height: 1.4; font-weight: 700; }
+            .pr-meta { font-size: 9pt; color: #6b7280; text-align: right; }
+            .pr-badge { display: inline-block; background: #dbeafe; color: #1d4ed8; border: 1.5px solid #1d4ed8; border-radius: 999px; padding: 2px 14px; font-size: 8.5pt; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 16px; }
+            .pr-student { border: 1.5px solid #e2e8f0; border-radius: 8px; padding: 12px 16px; margin-bottom: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+            .pr-lbl { color: #6b7280; font-size: 9pt; }
+            .pr-val { font-weight: 700; font-size: 10pt; color: #1d4ed8; }
+            .pr-score { text-align: center; padding: 18px 12px; border-radius: 10px; margin-bottom: 18px; border: 2px solid; }
+            .pr-emoji { font-size: 2em; margin-bottom: 4px; }
+            .pr-pts { font-size: 1.8em; font-weight: 800; margin-bottom: 3px; }
+            .pr-grade { font-size: 1.1em; font-weight: 700; margin-bottom: 6px; }
+            .pr-msg { font-size: 9.5pt; opacity: .85; }
+            .pr-table { width: 100%; border-collapse: separate; border-spacing: 0 3px; margin-bottom: 24px; }
+            .pr-table th { background: #f1f5f9; color: #475569; font-size: 9pt; padding: 6px 10px; text-align: left; font-weight: 600; }
+            .pr-table th:first-child { border-radius: 5px 0 0 5px; }
+            .pr-table th:last-child  { border-radius: 0 5px 5px 0; text-align: right; }
+            .pr-table th:nth-child(2) { text-align: center; }
+            .pr-table td { padding: 6px 10px; font-size: 9.5pt; }
+            .pr-table td:first-child { border-radius: 5px 0 0 5px; font-weight: 600; }
+            .pr-table td:last-child  { border-radius: 0 5px 5px 0; text-align: right; font-weight: 700; }
+            .pr-table td:nth-child(2) { text-align: center; }
+            .pr-sigs { display: flex; justify-content: space-between; margin-top: 28px; }
+            .pr-sig { text-align: center; }
+            .pr-sigline { width: 180px; border-bottom: 1.5px solid #334155; margin: 0 auto 4px; }
+            .pr-siglbl { font-size: 8.5pt; color: #6b7280; }
+            .pr-footer { margin-top: 20px; padding-top: 10px; border-top: 1px dashed #cbd5e1; font-size: 8pt; color: #94a3b8; display: flex; justify-content: space-between; }
+        }
+        .btn-start { background: var(--accent); color: white; padding: 16px 40px; border-radius: 12px; border: none; cursor: pointer; font-size: 1.1em; font-weight: 600; margin-top: 10px; box-shadow: 0 4px 20px var(--shadow); font-family: 'Source Sans 3', sans-serif; transition: 0.3s; }
+        .btn-start:hover { transform: translateY(-3px); box-shadow: 0 8px 24px var(--shadow-md); }
+
+        /* WARNING - empty fields */
+        .warn-banner {
+            display: none; background: var(--warn-bg); color: var(--warn-text);
+            border: 1px solid var(--warn-text); border-radius: 8px;
+            padding: 10px 16px; margin-top: 12px; font-size: 0.93em;
+            text-align: center;
+        }
+
+        /* RESULT */
+        #result-message {
+            display: none; padding: 28px; margin-top: 24px;
+            border-radius: 12px; font-size: 1.05em; text-align: center;
+            border: 2px solid var(--border);
+        }
+        .receipt-header {
+            font-size: 0.92em; border-bottom: 1px dashed var(--border);
+            padding-bottom: 14px; margin-bottom: 14px; line-height: 1.9; text-align: left;
+        }
+        .receipt-score { font-size: 1.5em; font-weight: 700; margin: 14px 0; }
+        .receipt-emoji { font-size: 2.5em; }
+
+        .dynamic-val { color: var(--orange); font-weight: 700; }
+
+        .sqrt-wrap {
+            display: inline-flex;
+            align-items: center;
+            vertical-align: middle;
+            font-style: italic;
+        }
+        .sqrt-wrap::before {
+            content: '√';
+            font-size: 1.15em;
+            line-height: 1;
+            margin-right: 1px;
+            font-style: normal;
+        }
+        .sqrt-content {
+            border-top: 1.8px solid currentColor;
+            padding: 0 2px;
+            font-size: 0.95em;
+            line-height: 1.3;
+        }
+
+        .points-badge {
+            display: inline-block;
+            background: var(--accent-light);
+            color: var(--accent);
+            border: 1.5px solid var(--accent);
+            border-radius: 20px;
+            padding: 2px 12px;
+            font-size: 0.85em;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: 0.03em;
+        }
+
+        @media(max-width: 600px) {
+            .container { padding: 24px 18px; }
+            .svg-container { width: 100%; }
+            .task { flex-direction: column; }
+            .cover-title { font-size: clamp(1.3em, 5vw, 2em); }
+            .cover-subtitle { font-size: clamp(0.95em, 3vw, 1.15em); }
+            .cover-topics { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media(min-width: 601px) and (max-width: 900px) {
+            .container { padding: 30px 28px; }
+            .cover-title { font-size: clamp(1.5em, 4vw, 2.2em); }
+            .cover-topics { grid-template-columns: repeat(4, 1fr); }
+        }
+
+        /* ── COVER PAGE ──────────────────────────────────────────────────── */
+        #cover-screen {
+            display: flex; flex-direction: column; align-items: center;
+            text-align: center; padding: 10px 0 20px;
+        }
+
+        .cover-geo-art {
+            width: min(320px, 90vw); height: auto;
+            margin: 0 auto 28px;
+            filter: drop-shadow(0 6px 18px rgba(29,78,216,0.18));
+        }
+
+        /* ── АНИМАЦИИ ─────────────────────────────────────────────────── */
+        .cover-animation-wrap {
+            width: min(440px, 95vw);
+            margin: 0 auto 28px;
+            filter: drop-shadow(0 6px 22px rgba(29,78,216,0.15));
+        }
+
+        .cover-anim-svg { width: 100%; height: auto; display: block; }
+
+        .anim-triangle-main {
+            animation: draw-path 1.4s ease-out 0.2s forwards;
+        }
+        .anim-thales {
+            animation: draw-path 0.8s ease-out 1.7s forwards;
+        }
+        .anim-bisector {
+            animation: draw-path 0.7s ease-out 2.6s forwards;
+        }
+        .anim-small-tri {
+            animation: fade-in-tri 0.6s ease-out 3.4s forwards;
+        }
+        .anim-dot {
+            opacity: 0;
+            animation: pop-in 0.3s ease-out 1.5s forwards;
+        }
+        .anim-label {
+            animation: fade-in 0.5s ease-out 2.0s forwards;
+        }
+
+        @keyframes draw-path {
+            to { stroke-dashoffset: 0; }
+        }
+        @keyframes fade-in-tri {
+            to { opacity: 1; }
+        }
+        @keyframes pop-in {
+            0%   { opacity: 0; transform: scale(0.4); }
+            70%  { transform: scale(1.25); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        @keyframes fade-in {
+            to { opacity: 1; }
+        }
+
+        .cover-badge {
+            display: inline-block;
+            background: var(--accent-light);
+            color: var(--accent);
+            border: 1.5px solid var(--accent);
+            border-radius: 999px;
+            padding: 4px 18px;
+            font-size: 0.82em;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+
+        .cover-title {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(1.5em, 4vw, 2.3em);
+            color: var(--accent);
+            line-height: 1.25;
+            margin: 0 0 10px;
+            max-width: 700px;
+        }
+
+        .cover-title .dot { color: var(--orange); }
+
+        .cover-subtitle {
+            font-size: clamp(1em, 2.5vw, 1.15em);
+            color: var(--text-muted);
+            margin-bottom: 28px;
+        }
+
+        .cover-topics {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            width: 100%;
+            max-width: 640px;
+            margin: 0 auto 32px;
+        }
+
+        .cover-topic-card {
+            background: var(--input-bg);
+            border: 1.5px solid var(--border);
+            border-radius: 12px;
+            padding: 14px 10px;
+            font-size: 0.88em;
+            font-weight: 600;
+            color: var(--text-main);
+            display: flex; flex-direction: column;
+            align-items: center; gap: 6px;
+        }
+
+        .cover-topic-card .icon { font-size: 1.6em; }
+
+        .cover-divider {
+            width: 60px; height: 3px;
+            background: linear-gradient(90deg, var(--accent), #06b6d4);
+            border-radius: 999px;
+            margin: 0 auto 28px;
+        }
+
+        .cover-author {
+            font-size: 0.82em;
+            color: var(--text-muted);
+            margin-top: 6px;
+            letter-spacing: 0.02em;
+        }
+
+        .cover-author strong {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .cover-meta {
+            font-size: 0.8em;
+            color: var(--text-muted);
+            margin-bottom: 28px;
+            letter-spacing: 0.04em;
+        }
+
+        .cover-info-box {
+            background: var(--accent-light);
+            border-left: 4px solid var(--accent);
+            border-radius: 8px;
+            padding: 12px 18px;
+            font-size: 0.93em;
+            color: var(--text-main);
+            max-width: 560px;
+            text-align: left;
+            margin-bottom: 28px;
+            width: 100%;
+        }
+
+        .student-info { text-align: center; margin: 0 0 20px; font-size: 1.05em; width: 100%; }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <button class="theme-toggle" onclick="toggleTheme()" id="theme-btn">🌙</button>
+
+    <div id="cover-screen">
+
+        <div class="cover-animation-wrap">
+            <svg class="cover-anim-svg" viewBox="0 0 420 205" xmlns="http://www.w3.org/2000/svg">
+                <rect width="420" height="205" rx="16" fill="var(--accent-light)"/>
+
+                <polygon class="anim-triangle-main"
+                    points="30,188 390,188 155,18"
+                    fill="none" stroke="var(--accent)" stroke-width="2.5"
+                    stroke-dasharray="900" stroke-dashoffset="900"/>
+
+                <line class="anim-thales"
+                    x1="97" y1="101" x2="258" y2="101"
+                    stroke="var(--orange)" stroke-width="2.2"
+                    stroke-dasharray="165" stroke-dashoffset="165"/>
+
+                <line class="anim-bisector"
+                    x1="30" y1="188" x2="242" y2="82"
+                    stroke="#06b6d4" stroke-width="2"
+                    stroke-dasharray="220" stroke-dashoffset="220"/>
+
+                <polygon class="anim-small-tri"
+                    points="30,188 97,101 258,101"
+                    fill="rgba(29,78,216,0.09)" stroke="var(--accent)" stroke-width="1.4"
+                    opacity="0"/>
+
+                <circle class="anim-dot" cx="30"  cy="188" r="5" fill="var(--accent)"/>
+                <circle class="anim-dot" cx="390" cy="188" r="5" fill="var(--accent)"/>
+                <circle class="anim-dot" cx="155" cy="18"  r="5" fill="var(--accent)"/>
+                <circle class="anim-dot" cx="97"  cy="101" r="4" fill="var(--orange)"/>
+                <circle class="anim-dot" cx="258" cy="101" r="4" fill="var(--orange)"/>
+                <circle class="anim-dot" cx="242" cy="82"  r="4" fill="#06b6d4"/>
+
+                <text class="anim-label" x="18"  y="188" font-size="14" font-family="Georgia,serif" font-style="italic" fill="var(--accent)" text-anchor="middle" opacity="0">A</text>
+                <text class="anim-label" x="400" y="188" font-size="14" font-family="Georgia,serif" font-style="italic" fill="var(--accent)" text-anchor="middle" opacity="0">B</text>
+                <text class="anim-label" x="155" y="12"  font-size="14" font-family="Georgia,serif" font-style="italic" fill="var(--accent)" text-anchor="middle" opacity="0">C</text>
+                <text class="anim-label" x="84"  y="97"  font-size="13" font-family="Georgia,serif" font-style="italic" fill="var(--orange)" text-anchor="middle" opacity="0">D</text>
+                <text class="anim-label" x="270" y="97"  font-size="13" font-family="Georgia,serif" font-style="italic" fill="var(--orange)" text-anchor="middle" opacity="0">E</text>
+                <text class="anim-label" x="249" y="76"  font-size="13" font-family="Georgia,serif" font-style="italic" fill="#06b6d4" text-anchor="middle" opacity="0">L</text>
+
+                <rect x="290" y="108" width="122" height="78" rx="8" fill="var(--bg-card)" opacity="0.9"/>
+                <line x1="300" y1="122" x2="320" y2="122" stroke="var(--accent)"  stroke-width="2"/>
+                <text x="325" y="126" font-size="9" font-family="sans-serif" fill="var(--text-muted)">Триъгълник ABC</text>
+                <line x1="300" y1="139" x2="320" y2="139" stroke="var(--orange)" stroke-width="2.2" stroke-dasharray="5,2"/>
+                <text x="325" y="143" font-size="9" font-family="sans-serif" fill="var(--text-muted)">DE ∥ BC (Талес)</text>
+                <line x1="300" y1="156" x2="320" y2="156" stroke="#06b6d4"      stroke-width="2" stroke-dasharray="4,3"/>
+                <text x="325" y="160" font-size="9" font-family="sans-serif" fill="var(--text-muted)">Ъглополовяща AL</text>
+                <rect x="300" y="170" width="12" height="9" rx="2" fill="rgba(29,78,216,0.13)" stroke="var(--accent)" stroke-width="1"/>
+                <text x="325" y="178" font-size="9" font-family="sans-serif" fill="var(--text-muted)">Подобни △ ADE ~ ABC</text>
+            </svg>
+        </div>
+
+        <span class="cover-badge">📐 Работен лист · Геометрия 9. клас</span>
+
+        <h1 class="cover-title">
+            Теорема на Талес<span class="dot">.</span><br>
+            Свойство на ъглополовящите<span class="dot">.</span><br>
+            Подобни триъгълници<span class="dot">.</span>
+        </h1>
+
+        <div class="cover-divider"></div>
+
+        <div class="cover-topics">
+            <div class="cover-topic-card"><span class="icon">📏</span>Теорема на Талес</div>
+            <div class="cover-topic-card"><span class="icon">✂️</span>Ъглополовяща</div>
+            <div class="cover-topic-card"><span class="icon">🔺</span>Подобни триъгълници</div>
+            <div class="cover-topic-card"><span class="icon">📊</span>40 точки · 10 задачи</div>
+        </div>
+
+        <p class="cover-author">Идея: <strong>Валя Витковска</strong> &nbsp;•&nbsp; Реализирано с Claude и Gemini</p>
+
+        <div class="cover-info-box">
+            💡 Всяка задача се генерира с уникални стойности специално за теб. Времето тече от момента, в който натиснеш „Започни теста". Попълни името и класа си преди да започнеш.
+        </div>
+
+        <div class="student-info">
+            Име: <input type="text" id="student-name" class="info-input" placeholder="Въведи името си..." style="width:min(230px,60vw)"><br><br>
+            Клас: <input type="text" id="student-class" class="info-input" placeholder="Клас" style="width:80px;">
+        </div>
+        <div style="text-align:center;">
+            <button class="btn-start" onclick="startQuiz()">Започни теста 🚀</button>
+        </div>
+    </div>
+
+    <div id="quiz-wrapper" style="display:none;"></div>
+</div>
+
+<script>
+    // ── THEME ──────────────────────────────────────────────────────────────────
+    function toggleTheme() {
+        const html = document.documentElement;
+        const btn = document.getElementById('theme-btn');
+        if (html.getAttribute('data-theme') === 'dark') {
+            html.removeAttribute('data-theme'); btn.innerHTML = '🌙';
+        } else {
+            html.setAttribute('data-theme', 'dark'); btn.innerHTML = '☀️';
+        }
+    }
+
+    // ── TASK DATA ──────────────────────────────────────────────────────────────
+    const taskData = [
+
+        // ── ЗАДАЧА 1 ─────────────────────────────────────────────────────────
+        [
+            {
+                content: `
+                <span class="task-title">Задача 1: Трапец и подобни триъгълници</span>
+                <p>Диагоналите на трапеца ABCD (AB ∥ CD) се пресичат в точка O. Ако AO : OC = <span class="dynamic-val">7 : 5</span> и малката основа CD = <span class="dynamic-val">10</span> cm, намерете голямата основа AB.</p>
+                <ul class="step-list">
+                    <li>Основите са <input type="text" class="answer-input input-large" data-answer="успоредни|паралелни">, следователно AB ∥ <input type="text" class="answer-input" data-answer="cd|dc">.</li>
+                    <li>∠AOB = ∠COD като <input type="text" class="answer-input input-large" data-answer="връхни"> ъгли.</li>
+                    <li>Следователно △ABO ∼ △<input type="text" class="answer-input" data-answer="cdo|dco"> по <input type="text" class="answer-input" data-answer="1|първи|i|aa"> признак.</li>
+                    <li>Пропорцията:
+                        <div class="fraction-container">
+                            <div class="fraction">
+                                <input type="text" class="answer-input" data-answer="ab|ba" placeholder="AB">
+                                <span class="fraction-line"></span>
+                                <input type="text" class="answer-input" data-answer="10">
+                            </div>
+                            <span style="margin:0 6px">=</span>
+                            <div class="fraction">
+                                <input type="text" class="answer-input" data-answer="7">
+                                <span class="fraction-line"></span>
+                                <input type="text" class="answer-input" data-answer="5">
+                            </div>
+                        </div>
+                    </li>
+                    <li>Голямата основа AB = <input type="text" class="answer-input" data-answer="14"> cm.</li>
+                </ul>`,
+                svg: `<svg viewBox="0 0 200 150">
+                    <polygon points="40,120 180,120 130,40 70,40" fill="none" stroke="var(--accent)" stroke-width="2"/>
+                    <line x1="40" y1="120" x2="130" y2="40" stroke="var(--accent)" stroke-width="1.5"/>
+                    <line x1="180" y1="120" x2="70" y2="40" stroke="var(--accent)" stroke-width="1.5"/>
+                    <polyline points="105,116 110,120 105,124" fill="none" stroke="var(--accent)" stroke-width="2"/>
+                    <polyline points="95,36 100,40 95,44" fill="none" stroke="var(--accent)" stroke-width="2"/>
+                    <text x="28" y="135" font-size="13" font-family="Georgia,serif" font-style="italic">A</text>
+                    <text x="183" y="135" font-size="13" font-family="Georgia,serif" font-style="italic">B</text>
+                    <text x="133" y="35" font-size="13" font-family="Georgia,serif" font-style="italic">C</text>
+                    <text x="58" y="35" font-size="13" font-family="Georgia,serif" font-style="italic">D</text>
+                    <text x="98" y="85" font-size="12" font-family="Georgia,serif" font-style="italic">O</text>
+                </svg>`
+            },
+            {
+                content: `
+                <span class="task-title">Задача 1: Вписан четириъгълник</span>
+                <p>Четириъгълникът ABCD е вписан в окръжност. Диагоналите му се пресичат в O. Дадени: AO = <span class="dynamic-val">6</span> cm, DO = <span class="dynamic-val">4</span> cm, AB = <span class="dynamic-val">9</span> cm. Намерете страната CD.</p>
+                <ul class="step-list">
+                    <li>∠BAC = ∠BDC като вписани ъгли, опиращи се на дъга <input type="text" class="answer-input" data-answer="bc|cb">.</li>
+                    <li>∠AOB = ∠DOC като <input type="text" class="answer-input input-large" data-answer="връхни"> ъгли.</li>
+                    <li>Следователно △ABO ∼ △<input type="text" class="answer-input" data-answer="dco|doc"> по <input type="text" class="answer-input" data-answer="1|първи|i|aa"> признак.</li>
+                    <li>Пропорцията:
+                        <div class="fraction-container">
+                            <div class="fraction">
+                                <input type="text" class="answer-input" data-answer="ab|ba" placeholder="AB">
+                                <span class="fraction-line"></span>
+                                <input type="text" class="answer-input" data-answer="dc|cd" placeholder="DC">
+                            </div>
+                            <span style="margin:0 6px">=</span>
+                            <div class="fraction">
+                                <input type="text" class="answer-input" data-answer="ao|oa">
+                                <span class="fraction-line"></span>
+                                <input type="text" class="answer-input" data-answer="do|od">
+                            </div>
+                        </div>
+                    </li>
+                    <li>9/CD = 6/4, откъдето CD = <input type="text" class="answer-input" data-answer="6"> cm.</li>
+                </ul>`,
+                svg: `<svg viewBox="0 0 200 200">
+                    <circle cx="100" cy="100" r="80" fill="none" stroke="var(--accent)" stroke-width="1.5"/>
+                    <polygon points="40,150 160,150 170,60 50,40" fill="none" stroke="#ea580c" stroke-width="2"/>
+                    <line x1="40" y1="150" x2="170" y2="60" stroke="#ea580c" stroke-width="1.5"/>
+                    <line x1="160" y1="150" x2="50" y2="40" stroke="#ea580c" stroke-width="1.5"/>
+                    <text x="24" y="165" font-size="13" font-family="Georgia,serif" font-style="italic">A</text>
+                    <text x="166" y="165" font-size="13" font-family="Georgia,serif" font-style="italic">B</text>
+                    <text x="174" y="55" font-size="13" font-family="Georgia,serif" font-style="italic">C</text>
+                    <text x="33" y="36" font-size="13" font-family="Georgia,serif" font-style="italic">D</text>
+                    <text x="104" y="116" font-size="12" font-family="Georgia,serif" font-style="italic">O</text>
+                </svg>`
+            }
+        ],
+
+        // ── ЗАДАЧА 2 ─────────────────────────────────────────────────────────
+        [
+            {
+                content: `
+                <span class="task-title">Задача 2: Вписана окръжност в равнобедрен триъгълник</span>
+                <p>В равнобедрен △ABC (AC = BC = <span class="dynamic-val">15</span> cm, AB = <span class="dynamic-val">24</span> cm) е прекарана височината CH. Вписаната окръжност (радиус r) се допира до AC в точка P. Намерете r.</p>
+                <ul class="step-list">
+                    <li>CH е медиана ⇒ AH = AB ÷ 2 = <input type="text" class="answer-input" data-answer="12"> cm.</li>
+                    <li>По теоремата на Питагор:
+                        CH = <span class="sqrt-wrap"><span class="sqrt-content">AC² − AH²</span></span>
+                        = <span class="sqrt-wrap"><span class="sqrt-content"><input type="text" class="answer-input" data-answer="225" style="width:42px"> − <input type="text" class="answer-input" data-answer="144" style="width:42px"></span></span>
+                        = <input type="text" class="answer-input" data-answer="9"> cm.
+                    </li>
+                    <li>Допирателните от A са равни: AP = AH = <input type="text" class="answer-input" data-answer="12"> cm,<br>
+                        PC = AC − AP = 15 − <input type="text" class="answer-input" data-answer="12"> = <input type="text" class="answer-input" data-answer="3"> cm.
+                    </li>
+                    <li>△OPC ∼ △<input type="text" class="answer-input" data-answer="ahc|hac"> по признак AA:<br>
+                        ∠<input type="text" class="answer-input" data-answer="opc|opс"> = ∠<input type="text" class="answer-input" data-answer="ahc|ahс"> = 90°&nbsp; и &nbsp;∠<input type="text" class="answer-input" data-answer="pco|осp|ocp|pсо|ocр|рco"> = ∠<input type="text" class="answer-input" data-answer="hca|hсa|ach|aсh|сah|сha"> (общ ъгъл при C).
+                    </li>
+                    <li>Пропорция от подобието:
+                        <div class="fraction-container">
+                            <div class="fraction">
+                                <input type="text" class="answer-input" data-answer="r">
+                                <span class="fraction-line"></span>
+                                <input type="text" class="answer-input" data-answer="3">
+                            </div>
+                            <span style="margin:0 6px">=</span>
+                            <div class="fraction">
+                                <input type="text" class="answer-input" data-answer="12">
+                                <span class="fraction-line"></span>
+                                <input type="text" class="answer-input" data-answer="9">
+                            </div>
+                        </div>
+                    </li>
+                    <li>r = 12 · 3 ÷ 9 = <input type="text" class="answer-input" data-answer="4"> cm.</li>
+                </ul>`,
+                svg: `<svg viewBox="0 0 200 170">
+                  <polygon points="30,150 170,150 100,25" fill="none" stroke="#ea580c" stroke-width="2"/>
+                  <line x1="100" y1="25" x2="100" y2="150" stroke="#ea580c" stroke-width="1.5" stroke-dasharray="5"/>
+                  <circle cx="100" cy="109" r="41" fill="none" stroke="#e74c3c" stroke-width="1.8"/>
+                  <line x1="100" y1="109" x2="100" y2="150" stroke="#e74c3c" stroke-width="1.2" stroke-dasharray="3"/>
+                  <line x1="100" y1="109" x2="64"  y2="89"  stroke="#e74c3c" stroke-width="1.2" stroke-dasharray="3"/>
+                  <line x1="100" y1="109" x2="136" y2="89"  stroke="#e74c3c" stroke-width="1.2" stroke-dasharray="3"/>
+                  <rect x="92" y="142" width="8" height="8" fill="none" stroke="var(--svg-line)" stroke-width="1.2"/>
+                  <polygon points="64.2,88.9 67.6,82.8 73.7,86.2 70.3,92.3" fill="none" stroke="var(--svg-line)" stroke-width="1.2"/>
+                  <polygon points="135.8,88.9 132.4,82.8 126.3,86.2 129.7,92.3" fill="none" stroke="var(--svg-line)" stroke-width="1.2"/>
+                  <text x="14"  y="157" font-size="13" font-family="Georgia,serif" font-style="italic">A</text>
+                  <text x="173" y="157" font-size="13" font-family="Georgia,serif" font-style="italic">B</text>
+                  <text x="95"  y="20"  font-size="13" font-family="Georgia,serif" font-style="italic">C</text>
+                  <text x="105" y="163" font-size="12" font-family="Georgia,serif" font-style="italic">H</text>
+                  <text x="105" y="114" font-size="12" font-family="Georgia,serif" font-style="italic">O</text>
+                  <text x="46"  y="87"  font-size="12" font-family="Georgia,serif" font-style="italic">P</text>
+                </svg>`
+            },
+            {
+                content: `
+                <span class="task-title">Задача 2: Вписана окръжност — намери допирателната</span>
+                <p>В равнобедрен △ABC (AC = BC = <span class="dynamic-val">20</span> cm, AB = <span class="dynamic-val">24</span> cm) е вписана окръжност с радиус r = <span class="dynamic-val">6</span> cm, която се допира до AC в точка P. Намерете дължината AP.</p>
+                <ul class="step-list">
+                    <li>CH е медиана ⇒ AH = AB ÷ 2 = <input type="text" class="answer-input" data-answer="12"> cm.</li>
+                    <li>По теоремата на Питагор:
+                        CH = <span class="sqrt-wrap"><span class="sqrt-content">AC² − AH²</span></span>
+                        = <span class="sqrt-wrap"><span class="sqrt-content"><input type="text" class="answer-input" data-answer="400" style="width:42px"> − <input type="text" class="answer-input" data-answer="144" style="width:42px"></span></span>
+                        = <span class="sqrt-wrap"><span class="sqrt-content"><input type="text" class="answer-input" data-answer="256" style="width:42px"></span></span>
+                        = <input type="text" class="answer-input" data-answer="16"> cm.
+                    </li>
+                    <li>△OPC ∼ △<input type="text" class="answer-input" data-answer="ahc|hac"> по признак AA:<br>
+                        ∠<input type="text" class="answer-input" data-answer="opc|opс"> = ∠<input type="text" class="answer-input" data-answer="ahc|ahс"> = 90°&nbsp; и &nbsp;∠<input type="text" class="answer-input" data-answer="pco|осp|ocp|pсо|ocр|рco"> = ∠<input type="text" class="answer-input" data-answer="hca|hсa|ach|aсh|сah|сha"> (общ ъгъл при C).
+                    </li>
+                    <li>Пропорция от подобието:
+                        <div class="fraction-container">
+                            <div class="fraction">
+                                <span style="font-weight:700">6</span>
+                                <span class="fraction-line"></span>
+                                <input type="text" class="answer-input" data-answer="8">
+                            </div>
+                            <span style="margin:0 6px">=</span>
+                            <div class="fraction">
+                                <input type="text" class="answer-input" data-answer="12">
+                                <span class="fraction-line"></span>
+                                <input type="text" class="answer-input" data-answer="16">
+                            </div>
+                        </div>
+                    </li>
+                    <li>PC = 6 · 16 ÷ 12 = <input type="text" class="answer-input" data-answer="8"> cm.</li>
+                    <li>AP = AC − PC = 20 − <input type="text" class="answer-input" data-answer="8"> = <input type="text" class="answer-input" data-answer="12"> cm.</li>
+                </ul>`,
+                svg: `<svg viewBox="0 0 200 170">
+                  <polygon points="22,150 178,150 100,30" fill="none" stroke="#ea580c" stroke-width="2"/>
+                  <line x1="100" y1="30" x2="100" y2="150" stroke="#ea580c" stroke-width="1.5" stroke-dasharray="5"/>
+                  <circle cx="100" cy="108" r="42" fill="none" stroke="#e74c3c" stroke-width="1.8"/>
+                  <line x1="100" y1="108" x2="100" y2="150" stroke="#e74c3c" stroke-width="1.2" stroke-dasharray="3"/>
+                  <line x1="100" y1="108" x2="65"  y2="85"  stroke="#e74c3c" stroke-width="1.2" stroke-dasharray="3"/>
+                  <line x1="100" y1="108" x2="135" y2="85"  stroke="#e74c3c" stroke-width="1.2" stroke-dasharray="3"/>
+                  <rect x="92" y="142" width="8" height="8" fill="none" stroke="var(--svg-line)" stroke-width="1.2"/>
+                  <polygon points="65,85 68.8,79.1 74.7,82.9 70.9,88.8" fill="none" stroke="var(--svg-line)" stroke-width="1.2"/>
+                  <polygon points="135,85 131.2,79.1 125.3,82.9 129.1,88.8" fill="none" stroke="var(--svg-line)" stroke-width="1.2"/>
+                  <text x="6"   y="157" font-size="13" font-family="Georgia,serif" font-style="italic">A</text>
+                  <text x="181" y="157" font-size="13" font-family="Georgia,serif" font-style="italic">B</text>
+                  <text x="95"  y="25"  font-size="13" font-family="Georgia,serif" font-style="italic">C</text>
+                  <text x="105" y="163" font-size="12" font-family="Georgia,serif" font-style="italic">H</text>
+                  <text x="105" y="113" font-size="12" font-family="Georgia,serif" font-style="italic">O</text>
+                  <text x="45"  y="84"  font-size="12" font-family="Georgia,serif" font-style="italic">P</text>
+                  <text x="8"   y="122" font-size="10" fill="var(--orange)">AP=?</text>
+                </svg>`
+            }
+        ],
+
+        // ── ЗАДАЧА 3 ─────────────────────────────────────────────────────────
+        [
+            {
+                content: `<span class="task-title">Задача 3: Теорема на Талес</span>
+                <p>Правите AD и BE са успоредни. Намерете AB, ако OA = <span class="dynamic-val">6</span> cm, OD = <span class="dynamic-val">10</span> cm и DE = <span class="dynamic-val">25</span> cm.</p>
+                <p>Отговор: AB = <input type="text" class="answer-input" data-answer="15"> cm.</p>`,
+                svg: `<svg viewBox="0 0 210 145">
+                    <line x1="20" y1="115" x2="175" y2="20" stroke="var(--svg-line)" stroke-width="1.5"/>
+                    <line x1="20" y1="115" x2="200" y2="115" stroke="var(--svg-line)" stroke-width="1.5"/>
+                    <line x1="55" y1="53" x2="98" y2="135" stroke="#27ae60" stroke-width="2"/>
+                    <line x1="130" y1="8" x2="196" y2="135" stroke="#27ae60" stroke-width="2"/>
+                    <polyline points="68,82 72,87 76,82" fill="none" stroke="#27ae60" stroke-width="2"/>
+                    <polyline points="155,60 159,65 163,60" fill="none" stroke="#27ae60" stroke-width="2"/>
+                    <text x="5" y="120" font-size="12" font-family="Georgia,serif" font-style="italic">O</text>
+                    <text x="40" y="55" font-size="12" font-family="Georgia,serif" font-style="italic">A</text>
+                    <text x="115" y="15" font-size="12" font-family="Georgia,serif" font-style="italic">B</text>
+                    <text x="80" y="133" font-size="12" font-family="Georgia,serif" font-style="italic">D</text>
+                    <text x="180" y="133" font-size="12" font-family="Georgia,serif" font-style="italic">E</text>
+                </svg>`
+            },
+            {
+                content: `<span class="task-title">Задача 3: Теорема на Талес (Вариант Б)</span>
+                <p>Три успоредни прави отсичат от права <i>m</i> отсечки AM = <span class="dynamic-val">8</span> cm и MN = <span class="dynamic-val">12</span> cm, а от права <i>n</i> — отсечките BC = <span class="dynamic-val">6</span> cm и CD. Намерете CD.</p>
+                <p>Отговор: CD = <input type="text" class="answer-input" data-answer="9"> cm.</p>`,
+                svg: `<svg viewBox="0 0 210 170">
+                  <line x1="5"  y1="30"  x2="205" y2="30"  stroke="#27ae60" stroke-width="1.5" stroke-dasharray="5,3"/>
+                  <line x1="5"  y1="95"  x2="205" y2="95"  stroke="#27ae60" stroke-width="1.5" stroke-dasharray="5,3"/>
+                  <line x1="5"  y1="155" x2="205" y2="155" stroke="#27ae60" stroke-width="1.5" stroke-dasharray="5,3"/>
+                  <line x1="35" y1="12"  x2="68"  y2="165" stroke="var(--svg-line)" stroke-width="2"/>
+                  <line x1="138" y1="12" x2="165" y2="165" stroke="var(--svg-line)" stroke-width="2"/>
+                  <circle cx="38"  cy="30"  r="3" fill="var(--accent)"/>
+                  <circle cx="53"  cy="95"  r="3" fill="var(--accent)"/>
+                  <circle cx="66"  cy="155" r="3" fill="var(--accent)"/>
+                  <circle cx="141" cy="30"  r="3" fill="var(--accent)"/>
+                  <circle cx="153" cy="95"  r="3" fill="var(--accent)"/>
+                  <circle cx="163" cy="155" r="3" fill="var(--accent)"/>
+                  <line x1="28" y1="30" x2="28" y2="95" stroke="var(--orange)" stroke-width="1.2" stroke-dasharray="3,2"/>
+                  <text x="14" y="65" font-size="9" font-family="sans-serif" fill="var(--orange)">8 cm</text>
+                  <line x1="28" y1="95" x2="28" y2="155" stroke="var(--orange)" stroke-width="1.2" stroke-dasharray="3,2"/>
+                  <text x="10" y="130" font-size="9" font-family="sans-serif" fill="var(--orange)">12 cm</text>
+                  <line x1="172" y1="30" x2="172" y2="95" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="3,2"/>
+                  <text x="175" y="65" font-size="9" font-family="sans-serif" fill="var(--accent)">6 cm</text>
+                  <line x1="172" y1="95" x2="172" y2="155" stroke="#06b6d4" stroke-width="1.2" stroke-dasharray="3,2"/>
+                  <text x="175" y="130" font-size="9" font-family="sans-serif" fill="#06b6d4">CD=?</text>
+                  <text x="24" y="28"  font-size="11" font-family="Georgia,serif" font-style="italic" fill="var(--svg-line)">A</text>
+                  <text x="38" y="93"  font-size="11" font-family="Georgia,serif" font-style="italic" fill="var(--svg-line)">M</text>
+                  <text x="52" y="153" font-size="11" font-family="Georgia,serif" font-style="italic" fill="var(--svg-line)">N</text>
+                  <text x="148" y="28"  font-size="11" font-family="Georgia,serif" font-style="italic" fill="var(--svg-line)">B</text>
+                  <text x="159" y="93"  font-size="11" font-family="Georgia,serif" font-style="italic" fill="var(--svg-line)">C</text>
+                  <text x="167" y="153" font-size="11" font-family="Georgia,serif" font-style="italic" fill="var(--svg-line)">D</text>
+                  <text x="28"  y="168" font-size="11" font-family="Georgia,serif" font-style="italic" fill="var(--text-muted)">m</text>
+                  <text x="158" y="168" font-size="11" font-family="Georgia,serif" font-style="italic" fill="var(--text-muted)">n</text>
+                </svg>`
+            },
+            {
+                content: `<span class="task-title">Задача 3: Теорема на Талес (Вариант В)</span>
+                <p>В △ABC отсечката DE ∥ BC. Дадено: AD = <span class="dynamic-val">4</span> cm, DB = <span class="dynamic-val">6</span> cm и DE = <span class="dynamic-val">3</span> cm. Намерете страната BC.</p>
+                <p>Отговор: BC = <input type="text" class="answer-input" data-answer="7.5|7,5"> cm.</p>`,
+                svg: `<svg viewBox="0 0 200 150">
+                  <polygon points="100,12 20,135 180,135" fill="none" stroke="#27ae60" stroke-width="2"/>
+                  <line x1="68" y1="61" x2="132" y2="61" stroke="#e74c3c" stroke-width="2.2"/>
+                  <circle cx="68"  cy="61"  r="3" fill="#e74c3c"/>
+                  <circle cx="132" cy="61"  r="3" fill="#e74c3c"/>
+                  <polyline points="96,57 101,61 96,65" fill="none" stroke="#e74c3c" stroke-width="2"/>
+                  <polyline points="96,131 101,135 96,139" fill="none" stroke="#27ae60" stroke-width="2"/>
+                  <text x="96"  y="8"   font-size="13" font-family="Georgia,serif" font-style="italic">A</text>
+                  <text x="4"   y="140" font-size="13" font-family="Georgia,serif" font-style="italic">B</text>
+                  <text x="183" y="140" font-size="13" font-family="Georgia,serif" font-style="italic">C</text>
+                  <text x="50"  y="60"  font-size="12" font-family="Georgia,serif" font-style="italic" fill="#e74c3c">D</text>
+                  <text x="137" y="60"  font-size="12" font-family="Georgia,serif" font-style="italic" fill="#e74c3c">E</text>
+                </svg>`
+            }
+        ],
+
+        // ── ЗАДАЧА 4 ─────────────────────────────────────────────────────────
+        [
+            {
+                content: `<span class="task-title">Задача 4: Свойство на ъглополовящата</span>
+                <p>В △ABC отсечката AL е ъглополовяща на ∠BAC. Ако AB = <span class="dynamic-val">12</span> cm, AC = <span class="dynamic-val">18</span> cm и BL = <span class="dynamic-val">8</span> cm, намерете LC.</p>
+                <p>Отговор: LC = <input type="text" class="answer-input" data-answer="12"> cm.</p>`,
+                svg: `<svg viewBox="0 0 200 120">
+                    <polygon points="30,105 170,105 80,20" fill="none" stroke="#d35400" stroke-width="2"/>
+                    <line x1="80" y1="20" x2="113" y2="105" stroke="#d35400" stroke-width="1.5" stroke-dasharray="4"/>
+                    <path d="M 72,34 A 18,18 0 0,0 86,36" fill="none" stroke="#d35400" stroke-width="1.5"/>
+                    <path d="M 86,36 A 18,18 0 0,0 96,29" fill="none" stroke="#d35400" stroke-width="1.5"/>
+                    <text x="75" y="15" font-size="13" font-family="Georgia,serif" font-style="italic">A</text>
+                    <text x="14" y="110" font-size="13" font-family="Georgia,serif" font-style="italic">B</text>
+                    <text x="174" y="110" font-size="13" font-family="Georgia,serif" font-style="italic">C</text>
+                    <text x="108" y="118" font-size="12" font-family="Georgia,serif" font-style="italic">L</text>
+                </svg>`
+            },
+            {
+                content: `<span class="task-title">Задача 4: Разпознаване на ъглополовяща</span>
+                <p>В △ABC точка L лежи на BC. Дадени са: AB = <span class="dynamic-val">10</span> cm, AC = <span class="dynamic-val">15</span> cm, BL = <span class="dynamic-val">6</span> cm и LC = <span class="dynamic-val">9</span> cm. Явява ли се AL ъглополовяща на ∠BAC?</p>
+                <p>Провери: BL/LC = <input type="text" class="answer-input" data-answer="6">/9 и AB/AC = 10/<input type="text" class="answer-input" data-answer="15">. Съотношенията са <input type="text" class="answer-input input-large" data-answer="равни|равни|2/3">, следователно AL <input type="text" class="answer-input input-large" data-answer="е|да"> ъглополовяща.</p>`,
+                svg: `<svg viewBox="0 0 200 120">
+                    <polygon points="30,105 170,105 80,20" fill="none" stroke="#d35400" stroke-width="2"/>
+                    <line x1="80" y1="20" x2="113" y2="105" stroke="#d35400" stroke-width="1.5"/>
+                    <text x="75" y="15" font-size="13" font-family="Georgia,serif" font-style="italic">A</text>
+                    <text x="14" y="110" font-size="13" font-family="Georgia,serif" font-style="italic">B</text>
+                    <text x="174" y="110" font-size="13" font-family="Georgia,serif" font-style="italic">C</text>
+                    <text x="108" y="118" font-size="12" font-family="Georgia,serif" font-style="italic">L</text>
+                </svg>`
+            }
+        ],
+
+        // ── ЗАДАЧА 5 ─────────────────────────────────────────────────────────
+        [
+            {
+                content: `<span class="task-title">Задача 5: Признаци за подобие</span>
+                <p>За △ABC и △MNP: ∠BAC = ∠NMP = <span class="dynamic-val">50</span>°, AB = <span class="dynamic-val">6</span>, AC = <span class="dynamic-val">9</span>, MN = <span class="dynamic-val">4</span>, MP = <span class="dynamic-val">6</span>. Подобни ли са триъгълниците?</p>
+                <p>AB/MN = <input type="text" class="answer-input" data-answer="6">/4 = 1,5 и AC/MP = 9/<input type="text" class="answer-input" data-answer="6"> = 1,5. Отношенията са <input type="text" class="answer-input input-large" data-answer="равни">, ъглите между страните са <input type="text" class="answer-input input-large" data-answer="равни">, следователно △ABC <input type="text" class="answer-input input-large" data-answer="∼|~|подобни|да"> △MNP по <input type="text" class="answer-input" data-answer="2|втори|ii"> признак.</p>`,
+                svg: `<svg viewBox="0 0 220 110">
+                    <polygon points="10,90 75,90 35,20" fill="none" stroke="var(--svg-line)" stroke-width="1.5"/>
+                    <polygon points="110,90 165,90 130,45" fill="none" stroke="var(--svg-line)" stroke-width="1.5"/>
+                    <text x="25" y="15" font-size="12" font-family="Georgia,serif" font-style="italic">A</text>
+                    <text x="122" y="38" font-size="12" font-family="Georgia,serif" font-style="italic">M</text>
+                </svg>`
+            },
+            {
+                content: `<span class="task-title">Задача 5: Признаци за подобие (1-ви признак)</span>
+                <p>Страните на △ABC са AB = <span class="dynamic-val">6</span> cm, BC = <span class="dynamic-val">8</span> cm, AC = <span class="dynamic-val">10</span> cm. Страните на △DEF са DE = <span class="dynamic-val">9</span> cm, EF = <span class="dynamic-val">12</span> cm, DF = <span class="dynamic-val">15</span> cm. Подобни ли са триъгълниците?</p>
+                <p>AB/DE = <input type="text" class="answer-input" data-answer="6">/9, &nbsp; BC/EF = <input type="text" class="answer-input" data-answer="8">/12, &nbsp; AC/DF = <input type="text" class="answer-input" data-answer="10">/15.</p>
+                <p>Всички отношения са равни на <input type="text" class="answer-input" data-answer="2/3|0.67|0,67">, следователно △ABC <input type="text" class="answer-input input-large" data-answer="∼|~|подобни|да"> △DEF по <input type="text" class="answer-input" data-answer="1|първи|i"> признак.</p>`,
+                svg: `<svg viewBox="0 0 240 115">
+                  <polygon points="12,95 72,95 12,35" fill="none" stroke="var(--svg-line)" stroke-width="1.8"/>
+                  <text x="7"  y="30" font-size="12" font-family="Georgia,serif" font-style="italic">A</text>
+                  <text x="75" y="99" font-size="12" font-family="Georgia,serif" font-style="italic">B</text>
+                  <text x="2"  y="108" font-size="12" font-family="Georgia,serif" font-style="italic">C</text>
+                  <text x="36" y="108" font-size="10" fill="var(--orange)">8</text>
+                  <text x="1"  y="68" font-size="10" fill="var(--orange)">6</text>
+                  <text x="44" y="58" font-size="10" fill="var(--orange)">10</text>
+                  
+                  <polygon points="120,98 210,98 120,8" fill="none" stroke="var(--svg-line)" stroke-width="2.2"/>
+                  <text x="115" y="6"  font-size="12" font-family="Georgia,serif" font-style="italic">D</text>
+                  <text x="214" y="101" font-size="12" font-family="Georgia,serif" font-style="italic">E</text>
+                  <text x="108" y="112" font-size="12" font-family="Georgia,serif" font-style="italic">F</text>
+                  <text x="158" y="111" font-size="10" fill="var(--accent)">12</text>
+                  <text x="108" y="56" font-size="10" fill="var(--accent)">9</text>
+                  <text x="172" y="48" font-size="10" fill="var(--accent)">15</text>
+                </svg>`
+            }
+        ],
+
+        // ── ЗАДАЧА 6 ─────────────────────────────────────────────────────────
+        [
+            {
+                content: `<span class="task-title">Задача 6: Отсечка, успоредна на страна</span>
+                <p>В △ABC е построена PQ ∥ AB. Ако CP = <span class="dynamic-val">4</span> cm, PA = <span class="dynamic-val">6</span> cm и PQ = <span class="dynamic-val">5</span> cm, намерете AB.</p>
+                <p>Отговор: AB = <input type="text" class="answer-input" data-answer="12.5|12,5"> cm.</p>`,
+                svg: `<svg viewBox="0 0 200 135">
+                    <polygon points="100,18 28,118 172,118" fill="none" stroke="#8e44ad" stroke-width="2"/>
+                    <line x1="56" y1="76" x2="144" y2="76" stroke="#8e44ad" stroke-width="2"/>
+                    <polyline points="96,72 101,76 96,80" fill="none" stroke="#8e44ad" stroke-width="2"/>
+                    <polyline points="96,114 101,118 96,122" fill="none" stroke="#8e44ad" stroke-width="2"/>
+                    <text x="95" y="14" font-size="13" font-family="Georgia,serif" font-style="italic">C</text>
+                    <text x="12" y="122" font-size="13" font-family="Georgia,serif" font-style="italic">A</text>
+                    <text x="175" y="122" font-size="13" font-family="Georgia,serif" font-style="italic">B</text>
+                    <text x="38" y="72" font-size="12" font-family="Georgia,serif" font-style="italic">P</text>
+                    <text x="148" y="72" font-size="12" font-family="Georgia,serif" font-style="italic">Q</text>
+                </svg>`
+            },
+            {
+                content: `<span class="task-title">Задача 6: Отсечка, успоредна на страна (намери PQ)</span>
+                <p>В △ABC е построена PQ ∥ AB, като P е на CA, Q е на CB. Ако CP = <span class="dynamic-val">4</span> cm, CA = <span class="dynamic-val">12</span> cm и AB = <span class="dynamic-val">9</span> cm, намерете PQ.</p>
+                <p>CP/CA = PQ/AB ⟹ <input type="text" class="answer-input" data-answer="4">/12 = PQ/<input type="text" class="answer-input" data-answer="9"> ⟹ PQ = <input type="text" class="answer-input" data-answer="3"> cm.</p>`,
+                svg: `<svg viewBox="0 0 200 135">
+                  <polygon points="100,18 28,118 172,118" fill="none" stroke="#8e44ad" stroke-width="2"/>
+                  <line x1="76" y1="51" x2="124" y2="51" stroke="#8e44ad" stroke-width="2.2"/>
+                  <circle cx="76" cy="51" r="3" fill="#8e44ad"/>
+                  <circle cx="124" cy="51" r="3" fill="#8e44ad"/>
+                  <polyline points="96,47 101,51 96,55" fill="none" stroke="#8e44ad" stroke-width="1.5"/>
+                  <polyline points="96,114 101,118 96,122" fill="none" stroke="#8e44ad" stroke-width="1.5"/>
+                  <text x="95" y="13"  font-size="13" font-family="Georgia,serif" font-style="italic">C</text>
+                  <text x="12" y="123" font-size="13" font-family="Georgia,serif" font-style="italic">A</text>
+                  <text x="175" y="123" font-size="13" font-family="Georgia,serif" font-style="italic">B</text>
+                  <text x="58" y="50"  font-size="12" font-family="Georgia,serif" font-style="italic" fill="#8e44ad">P</text>
+                  <text x="128" y="50" font-size="12" font-family="Georgia,serif" font-style="italic" fill="#8e44ad">Q</text>
+                  <text x="54" y="90"  font-size="10" fill="var(--orange)">CP=4</text>
+                  <text x="15" y="90"  font-size="10" fill="var(--text-muted)">CA=12</text>
+                </svg>`
+            }
+        ],
+
+        // ── ЗАДАЧА 7 ─────────────────────────────────────────────────────────
+        [
+            {
+                content: `<span class="task-title">Задача 7: Височина в правоъгълен триъгълник</span>
+                <p>В правоъгълен △ABC (∠ACB = 90°) е построена височината CH. Ако AH = <span class="dynamic-val">4</span> cm и BH = <span class="dynamic-val">9</span> cm, намерете CH.</p>
+                <p>Отговор: CH = <input type="text" class="answer-input" data-answer="6"> cm.</p>`,
+                svg: `<svg viewBox="0 0 200 115">
+                    <polygon points="24,94 204,94 60,22" fill="none" stroke="var(--svg-line)" stroke-width="2"/>
+                    <line x1="60" y1="22" x2="60" y2="94" stroke="#e74c3c" stroke-width="2" stroke-dasharray="4"/>
+                    <rect x="60" y="83" width="11" height="11" fill="none" stroke="var(--svg-line)" stroke-width="1.2"/>
+                    <polygon points="60,22 54.6,32.7 65.4,38.1 70.7,27.4" fill="none" stroke="var(--svg-line)" stroke-width="1.2"/>
+                    <text x="55" y="16" font-size="13" font-family="Georgia,serif" font-style="italic">C</text>
+                    <text x="12" y="100" font-size="13" font-family="Georgia,serif" font-style="italic">A</text>
+                    <text x="190" y="100" font-size="13" font-family="Georgia,serif" font-style="italic">B</text>
+                    <text x="55" y="110" font-size="12" font-family="Georgia,serif" font-style="italic">H</text>
+                </svg>`
+            },
+            {
+                content: `<span class="task-title">Задача 7: Катет в правоъгълен триъгълник</span>
+                <p>В правоъгълен △ABC (∠ACB = 90°) е построена CH. Ако AH = <span class="dynamic-val">4</span> cm и AB = <span class="dynamic-val">9</span> cm, намерете катета AC.</p>
+                <p>Отговор: AC = <input type="text" class="answer-input" data-answer="6"> cm.</p>`,
+                svg: `<svg viewBox="0 0 200 115">
+                    <polygon points="24,94 204,94 60,22" fill="none" stroke="var(--svg-line)" stroke-width="2"/>
+                    <line x1="24" y1="94" x2="60" y2="22" stroke="#3498db" stroke-width="3"/>
+                    <line x1="60" y1="22" x2="60" y2="94" stroke="var(--svg-line)" stroke-width="1.5" stroke-dasharray="4"/>
+                    <rect x="60" y="83" width="11" height="11" fill="none" stroke="var(--svg-line)" stroke-width="1.2"/>
+                    <polygon points="60,22 54.6,32.7 65.4,38.1 70.7,27.4" fill="none" stroke="var(--svg-line)" stroke-width="1.2"/>
+                    <text x="55" y="16" font-size="13" font-family="Georgia,serif" font-style="italic">C</text>
+                    <text x="12" y="100" font-size="13" font-family="Georgia,serif" font-style="italic">A</text>
+                    <text x="190" y="100" font-size="13" font-family="Georgia,serif" font-style="italic">B</text>
+                    <text x="55" y="110" font-size="12" font-family="Georgia,serif" font-style="italic">H</text>
+                </svg>`
+            }
+        ],
+
+        // ── ЗАДАЧА 8 ─────────────────────────────────────────────────────────
+        [
+            {
+                content: `<span class="task-title">Задача 8: Периметри на подобни триъгълници</span>
+                <p>△ABC ∼ △A₁B₁C₁. Страните на △ABC са <span class="dynamic-val">5</span>, <span class="dynamic-val">7</span> и <span class="dynamic-val">9</span> cm. Най-малката страна на △A₁B₁C₁ е <span class="dynamic-val">15</span> cm. Намерете периметъра на △A₁B₁C₁.</p>
+                <p>Отговор: P = <input type="text" class="answer-input" data-answer="63"> cm.</p>`,
+                svg: `<svg viewBox="0 0 230 110">
+                    <polygon points="10,90 75,90 32,22" fill="none" stroke="var(--svg-line)" stroke-width="1.5"/>
+                    <polygon points="100,90 195,90 140,22" fill="none" stroke="var(--svg-line)" stroke-width="2.2"/>
+                    <text x="25" y="17" font-size="12" font-family="Georgia,serif" font-style="italic">A</text>
+                    <text x="135" y="17" font-size="12" font-family="Georgia,serif" font-style="italic">A₁</text>
+                    <text x="198" y="93" font-size="12" font-family="Georgia,serif" font-style="italic">C₁</text>
+                </svg>`
+            },
+            {
+                content: `<span class="task-title">Задача 8: Намери страна по периметри</span>
+                <p>△ABC ∼ △DEF. Периметърът на △ABC е <span class="dynamic-val">36</span> cm, а периметърът на △DEF е <span class="dynamic-val">24</span> cm. Намерете DE, ако AB = <span class="dynamic-val">12</span> cm.</p>
+                <p>Коефициентът на подобие: k = P(DEF)/P(ABC) = <input type="text" class="answer-input" data-answer="24">/36 = <input type="text" class="answer-input" data-answer="2/3|0.67|0,67">.</p>
+                <p>DE = AB · k = 12 · <input type="text" class="answer-input" data-answer="2/3|0.67|0,67"> = <input type="text" class="answer-input" data-answer="8"> cm.</p>`,
+                svg: `<svg viewBox="0 0 240 115">
+                  <polygon points="10,98 110,98 42,15" fill="none" stroke="var(--svg-line)" stroke-width="2.2"/>
+                  <text x="37" y="11"  font-size="12" font-family="Georgia,serif" font-style="italic">A</text>
+                  <text x="0"  y="108" font-size="12" font-family="Georgia,serif" font-style="italic">B</text>
+                  <text x="113" y="108" font-size="12" font-family="Georgia,serif" font-style="italic">C</text>
+                  <text x="44" y="65"  font-size="10" fill="var(--accent)">AB=12</text>
+                  <text x="28" y="108" font-size="10" fill="var(--text-muted)">P=36</text>
+                  
+                  <polygon points="150,98 216,98 174,40" fill="none" stroke="var(--svg-line)" stroke-width="1.6"/>
+                  <text x="169" y="36" font-size="12" font-family="Georgia,serif" font-style="italic">D</text>
+                  <text x="142" y="108" font-size="12" font-family="Georgia,serif" font-style="italic">E</text>
+                  <text x="219" y="108" font-size="12" font-family="Georgia,serif" font-style="italic">F</text>
+                  <text x="160" y="75"  font-size="10" fill="var(--orange)">DE=?</text>
+                  <text x="163" y="108" font-size="10" fill="var(--text-muted)">P=24</text>
+                </svg>`
+            }
+        ],
+
+        // ── ЗАДАЧА 9 ─────────────────────────────────────────────────────────
+        [
+            {
+                content: `<span class="task-title">Задача 9: Сянка на дърво</span>
+                <p>Дърво хвърля сянка с дължина <span class="dynamic-val">12</span> m. Вертикален стълб с височина <span class="dynamic-val">2</span> m хвърля сянка с дължина <span class="dynamic-val">1,5</span> m. Колко е високо дървото?</p>
+                <p>Отговор: <input type="text" class="answer-input" data-answer="16"> метра.</p>`,
+                svg: `<svg viewBox="0 0 320 165">
+                    <line x1="10" y1="145" x2="310" y2="145" stroke="#7f8c8d" stroke-width="2"/>
+                    <rect x="65" y="70" width="10" height="75" fill="#8d6e63"/>
+                    <circle cx="70" cy="52" r="28" fill="#2ecc71"/>
+                    <line x1="75" y1="145" x2="195" y2="145" stroke="#bdc3c7" stroke-width="6"/>
+                    <line x1="70" y1="24" x2="195" y2="145" stroke="#f1c40f" stroke-dasharray="5" stroke-width="1.5"/>
+                    <line x1="250" y1="95" x2="250" y2="145" stroke="var(--svg-line)" stroke-width="4"/>
+                    <line x1="250" y1="145" x2="288" y2="145" stroke="#bdc3c7" stroke-width="6"/>
+                    <line x1="250" y1="95" x2="288" y2="145" stroke="#f1c40f" stroke-dasharray="5" stroke-width="1.5"/>
+                </svg>`
+            },
+            {
+                content: `<span class="task-title">Задача 9: Сянка на сграда</span>
+                <p>Сграда хвърля сянка <span class="dynamic-val">15</span> m. Знак с височина <span class="dynamic-val">2</span> m хвърля сянка <span class="dynamic-val">3</span> m. Намерете височината на сградата.</p>
+                <p>Отговор: <input type="text" class="answer-input" data-answer="10"> метра.</p>`,
+                svg: `<svg viewBox="0 0 320 165">
+                    <line x1="10" y1="145" x2="310" y2="145" stroke="#7f8c8d" stroke-width="2"/>
+                    <rect x="48" y="42" width="42" height="103" fill="#95a5a6"/>
+                    <line x1="95" y1="145" x2="200" y2="145" stroke="#bdc3c7" stroke-width="6"/>
+                    <line x1="90" y1="42" x2="200" y2="145" stroke="#f1c40f" stroke-dasharray="5" stroke-width="1.5"/>
+                    <line x1="255" y1="95" x2="255" y2="145" stroke="#e74c3c" stroke-width="4"/>
+                    <circle cx="255" cy="84" r="10" fill="#e74c3c"/>
+                    <line x1="255" y1="145" x2="292" y2="145" stroke="#bdc3c7" stroke-width="6"/>
+                    <line x1="255" y1="95" x2="292" y2="145" stroke="#f1c40f" stroke-dasharray="5" stroke-width="1.5"/>
+                </svg>`
+            }
+        ],
+
+        // ── ЗАДАЧА 10 ────────────────────────────────────────────────────────
+        [
+            {
+                content: `<span class="task-title">Задача 10: Диагонали в трапец</span>
+                <p>Основите на трапец са AB = <span class="dynamic-val">15</span> cm и CD = <span class="dynamic-val">5</span> cm. Диагоналите се пресичат в O. Намерете AO : OC.</p>
+                <p>Отговор: AO : OC = <input type="text" class="answer-input" data-answer="3"> : <input type="text" class="answer-input" data-answer="1"></p>`,
+                svg: `<svg viewBox="0 0 200 155">
+                    <polygon points="28,125 178,125 130,42 82,42" fill="none" stroke="#8e44ad" stroke-width="2"/>
+                    <line x1="28" y1="125" x2="130" y2="42" stroke="#8e44ad" stroke-width="1.5"/>
+                    <line x1="178" y1="125" x2="82" y2="42" stroke="#8e44ad" stroke-width="1.5"/>
+                    <polyline points="102,121 107,125 102,129" fill="none" stroke="#8e44ad" stroke-width="2"/>
+                    <polyline points="102,38 107,42 102,46" fill="none" stroke="#8e44ad" stroke-width="2"/>
+                    <text x="16" y="138" font-size="13" font-family="Georgia,serif" font-style="italic">A</text>
+                    <text x="183" y="138" font-size="13" font-family="Georgia,serif" font-style="italic">B</text>
+                    <text x="134" y="38" font-size="13" font-family="Georgia,serif" font-style="italic">C</text>
+                    <text x="72" y="38" font-size="13" font-family="Georgia,serif" font-style="italic">D</text>
+                    <text x="100" y="88" font-size="12" font-family="Georgia,serif" font-style="italic">O</text>
+                </svg>`
+            },
+            {
+                content: `<span class="task-title">Задача 10: Диагонали в трапец — намери основата</span>
+                <p>В трапец ABCD (AB ∥ CD) диагоналите се пресичат в O. Дадено: AO = <span class="dynamic-val">15</span> cm, OC = <span class="dynamic-val">5</span> cm и CD = <span class="dynamic-val">4</span> cm. Намерете AB.</p>
+                <p>△AOB ∼ △COD (AA), затова AO/OC = AB/CD.</p>
+                <p>AB/CD = <input type="text" class="answer-input" data-answer="15">/5 = <input type="text" class="answer-input" data-answer="3">, следователно AB = CD · <input type="text" class="answer-input" data-answer="3"> = <input type="text" class="answer-input" data-answer="12"> cm.</p>`,
+                svg: `<svg viewBox="0 0 200 155">
+                  <polygon points="18,128 182,128 138,42 74,42" fill="none" stroke="#8e44ad" stroke-width="2"/>
+                  <line x1="18"  y1="128" x2="138" y2="42"  stroke="#8e44ad" stroke-width="1.5"/>
+                  <line x1="182" y1="128" x2="74"  y2="42"  stroke="#8e44ad" stroke-width="1.5"/>
+                  <circle cx="108" cy="64" r="3" fill="#8e44ad"/>
+                  <polyline points="98,124 103,128 98,132" fill="none" stroke="#8e44ad" stroke-width="2"/>
+                  <polyline points="98,38 103,42 98,46" fill="none" stroke="#8e44ad" stroke-width="2"/>
+                  
+                  <text x="48"  y="102" font-size="10" fill="var(--orange)">AO=15</text>
+                  <text x="115" y="55"  font-size="10" fill="var(--accent)">OC=5</text>
+                  <text x="88"  y="38"  font-size="10" fill="var(--text-muted)">CD=4</text>
+                  <text x="86"  y="145" font-size="10" fill="var(--orange)">AB=?</text>
+                  
+                  <text x="4"   y="138" font-size="13" font-family="Georgia,serif" font-style="italic">A</text>
+                  <text x="185" y="138" font-size="13" font-family="Georgia,serif" font-style="italic">B</text>
+                  <text x="142" y="38"  font-size="13" font-family="Georgia,serif" font-style="italic">C</text>
+                  <text x="62"  y="38"  font-size="13" font-family="Georgia,serif" font-style="italic">D</text>
+                  <text x="115" y="65"  font-size="12" font-family="Georgia,serif" font-style="italic">O</text>
+                </svg>`
+            }
+        ]
+    ];
+
+    // ── ТОЧКИ ПО ЗАДАЧИ (индекс 0–9 съответства на задачи 1–10) ─────────────
+    const taskPoints = [6, 6, 3, 4, 3, 4, 5, 3, 2, 4];
+    const MAX_POINTS = 40;
+
+    // ── STATE ──────────────────────────────────────────────────────────────────
+    let currentTaskIndex = 0;
+    let totalTasks = 0;
+    let startTime;
+    let chosenVariants = [];
+
+    // ── START ──────────────────────────────────────────────────────────────────
+    function startQuiz() {
+        const name = document.getElementById('student-name').value.trim();
+        if (!name) { alert('Моля, въведи своето име!'); return; }
+
+        chosenVariants = taskData.map(variants => variants[Math.floor(Math.random() * variants.length)]);
+        totalTasks = chosenVariants.length;
+        currentTaskIndex = 0;
+
+        const wrapper = document.getElementById('quiz-wrapper');
+        wrapper.innerHTML = `
+            <div class="progress-bar-wrap">
+                <span class="progress-label" id="progress-label">Задача 1 от ${totalTasks}</span>
+                <div class="progress-track"><div class="progress-fill" id="progress-fill" style="width:${100/totalTasks}%"></div></div>
+            </div>
+        `;
+
+        chosenVariants.forEach((variant, i) => {
+            const isLast = i === totalTasks - 1;
+            const pts = taskPoints[i];
+            const taskDiv = document.createElement('div');
+            taskDiv.className = 'task-container';
+            taskDiv.id = `tc-${i}`;
+            taskDiv.setAttribute('data-task-index', i);
+            taskDiv.style.display = i === 0 ? 'block' : 'none';
+
+            taskDiv.innerHTML = `
+                <div class="task">
+                    <div class="task-content">
+                        <div class="points-badge">🏅 ${pts} т.</div>
+                        ${variant.content}
+                    </div>
+                    <div class="svg-container">${variant.svg}</div>
+                </div>
+                <div class="warn-banner" id="warn-${i}">⚠️ Моля, попълни поне едно поле преди да продължиш!</div>
+                <div class="nav-buttons">
+                    ${i > 0 ? `<button class="btn-action btn-prev" onclick="prevTask()">⬅️ Предишна</button>` : ''}
+                    ${isLast
+                        ? `<button class="btn-action btn-finish" onclick="checkAnswers()">Приключи и Провери ✅</button>`
+                        : `<button class="btn-action btn-next" onclick="nextTask()">Следваща ➡️</button>`}
+                </div>
+            `;
+            wrapper.appendChild(taskDiv);
+        });
+
+        const resultDiv = document.createElement('div');
+        resultDiv.id = 'result-message';
+        wrapper.appendChild(resultDiv);
+
+        const restartBtn = document.createElement('button');
+        restartBtn.id = 'btn-restart';
+        restartBtn.className = 'btn-restart';
+        restartBtn.style.display = 'none';
+        restartBtn.innerHTML = '🔄 Реши друг вариант';
+        restartBtn.onclick = restartQuiz;
+        wrapper.appendChild(restartBtn);
+
+        document.getElementById('cover-screen').style.display = 'none';
+        wrapper.style.display = 'block';
+        startTime = new Date();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ── NAVIGATION ─────────────────────────────────────────────────────────────
+    function updateProgress() {
+        document.getElementById('progress-label').innerText = `Задача ${currentTaskIndex + 1} от ${totalTasks}`;
+        document.getElementById('progress-fill').style.width = `${((currentTaskIndex + 1) / totalTasks) * 100}%`;
+    }
+
+    function nextTask() {
+        document.getElementById(`warn-${currentTaskIndex}`).style.display = 'none';
+        document.getElementById(`tc-${currentTaskIndex}`).style.display = 'none';
+        currentTaskIndex++;
+        document.getElementById(`tc-${currentTaskIndex}`).style.display = 'block';
+        updateProgress();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function prevTask() {
+        document.getElementById(`warn-${currentTaskIndex}`).style.display = 'none';
+        document.getElementById(`tc-${currentTaskIndex}`).style.display = 'none';
+        currentTaskIndex--;
+        document.getElementById(`tc-${currentTaskIndex}`).style.display = 'block';
+        updateProgress();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ── CHECK ──────────────────────────────────────────────────────────────────
+    function normalise(str) {
+        return str.trim().toLowerCase()
+            .replace(/\s+/g, '')
+            .replace(/,/g, '.');   // позволяваме 12,5 = 12.5
+    }
+
+    function checkAnswers() {
+        const endTime = new Date();
+        const totalSec = Math.floor((endTime - startTime) / 1000);
+        const name = document.getElementById('student-name').value.trim();
+        const cls  = document.getElementById('student-class').value.trim();
+
+        // Покажи всички задачи, скрий навигацията
+        for (let i = 0; i < totalTasks; i++) {
+            document.getElementById(`tc-${i}`).style.display = 'block';
+            const warn = document.getElementById(`warn-${i}`);
+            if (warn) warn.style.display = 'none';
+            document.querySelectorAll(`#tc-${i} .nav-buttons`).forEach(nb => nb.style.display = 'none');
+        }
+        document.getElementById('progress-label').innerText = 'Резултат';
+        document.getElementById('progress-fill').style.width = '100%';
+
+        // ── Оцветяване и събиране на резултати по задачи ──────────────────────
+        const taskResults = []; // { earned, max, correctFields, totalFields }
+        for (let i = 0; i < totalTasks; i++) {
+            const container = document.getElementById(`tc-${i}`);
+            const inputs = container.querySelectorAll('.answer-input');
+            let correctFields = 0;
+            inputs.forEach(input => {
+                const allowed = input.getAttribute('data-answer').split('|');
+                const student = normalise(input.value);
+                const ok = allowed.some(ans => student === normalise(ans));
+
+                input.readOnly = true;
+
+                if (ok) {
+                    input.style.backgroundColor = 'var(--success-bg)';
+                    input.style.borderColor     = 'var(--success-border)';
+                    input.style.color           = 'var(--success-text)';
+                    correctFields++;
+                } else {
+                    input.style.backgroundColor = 'var(--error-bg)';
+                    input.style.borderColor     = 'var(--error-border)';
+                    input.style.color           = 'var(--error-text)';
+
+                    // Запазваме отговора на ученика като подсказка (tooltip) при посочване с мишката
+                    if (input.value.trim() !== '') {
+                        input.title = 'Твоята грешка: ' + input.value;
+                    } else {
+                        input.title = 'Не си въвел отговор';
+                    }
+
+                    // Показваме първия валиден верен отговор
+                    input.value = allowed[0];
+                    // Правим го малко по-удебелен, за да личи, че е системна корекция
+                    input.style.fontWeight = '800';
+                }
+            });
+            const maxPts = taskPoints[i];
+            const totalFields = inputs.length;
+            // Пропорционално начисляване, закръглено до 0.5
+            const raw = totalFields > 0 ? (correctFields / totalFields) * maxPts : 0;
+            const earned = Math.round(raw * 2) / 2; // закръгляме до 0.5
+            taskResults.push({ earned, max: maxPts, correctFields, totalFields });
+        }
+
+        const totalEarned = taskResults.reduce((s, r) => s + r.earned, 0);
+        const pct = Math.round((totalEarned / MAX_POINTS) * 100);
+
+        // ── Оценка по скала ───────────────────────────────────────────────────
+        let emoji, msg, grade;
+        let resBg, resCol, resBorder;
+        if (totalEarned >= 38)      { emoji='🏆'; grade='Отличен (6)';    msg='Перфектна работа! Браво!';                      resBg='var(--success-bg)'; resCol='var(--success-text)'; resBorder='var(--success-border)'; }
+        else if (totalEarned >= 32) { emoji='🌟'; grade='Много добър (5)'; msg='Много добра работа!';                           resBg='var(--success-bg)'; resCol='var(--success-text)'; resBorder='var(--success-border)'; }
+        else if (totalEarned >= 26) { emoji='👍'; grade='Добър (4)';       msg='Добра работа! Има място за подобрение.';       resBg='var(--warn-bg)';    resCol='var(--warn-text)';    resBorder='#f59e0b'; }
+        else if (totalEarned >= 20) { emoji='📝'; grade='Среден (3)';      msg='Прегледай грешките и опитай отново.';          resBg='var(--warn-bg)';    resCol='var(--warn-text)';    resBorder='#f59e0b'; }
+        else                        { emoji='💪'; grade='Слаб (2)';        msg='Има какво да се желае. Прегледай материала!';  resBg='var(--error-bg)';   resCol='var(--error-text)';  resBorder='var(--error-border)'; }
+
+        // ── Таблица с разбивка ────────────────────────────────────────────────
+        let tableRows = taskResults.map((r, i) => {
+            const color = r.earned === r.max ? 'var(--success-text)' : (r.earned > 0 ? 'var(--warn-text)' : 'var(--error-text)');
+            const bg    = r.earned === r.max ? 'var(--success-bg)'   : (r.earned > 0 ? 'var(--warn-bg)'   : 'var(--error-bg)');
+            return `<tr style="background:${bg}; color:${color}">
+                <td style="padding:5px 10px; border-radius:4px 0 0 4px; font-weight:600">Задача ${i+1}</td>
+                <td style="padding:5px 10px; text-align:center">${r.correctFields} / ${r.totalFields} поле${r.totalFields===1?'':'та'}</td>
+                <td style="padding:5px 10px; text-align:center; font-weight:700; border-radius:0 4px 4px 0">${r.earned} / ${r.max} т.</td>
+            </tr>`;
+        }).join('');
+
+        const resultDiv = document.getElementById('result-message');
+        resultDiv.style.backgroundColor = resBg;
+        resultDiv.style.color = resCol;
+        resultDiv.style.borderColor = resBorder;
+        resultDiv.innerHTML = `
+            <div class="receipt-header">
+                <strong>Ученик:</strong> ${name}${cls ? ' · Клас: ' + cls : ''}<br>
+                <strong>Време:</strong> ⏱️ ${Math.floor(totalSec/60)} мин. и ${totalSec%60} сек.<br>
+                <strong>Предадено на:</strong> 📅 ${endTime.toLocaleDateString('bg-BG')} г., ${endTime.toLocaleTimeString('bg-BG')} ч.
+            </div>
+            <div class="receipt-emoji">${emoji}</div>
+            <div class="receipt-score">${totalEarned} / ${MAX_POINTS} точки (${pct}%)</div>
+            <div style="font-size:1.15em; font-weight:700; margin-bottom:16px">${grade}</div>
+            <table style="width:100%; border-collapse:separate; border-spacing:0 4px; margin:10px 0; font-size:0.92em; text-align:left">
+                ${tableRows}
+            </table>
+            <div style="margin-top:10px">${msg}</div>
+        `;
+        resultDiv.style.display = 'block';
+        document.getElementById('btn-restart').style.display = 'block';
+
+        // Добавяме бутон за печат след резултата
+        let printBtn = document.getElementById('btn-print');
+        if (!printBtn) {
+            printBtn = document.createElement('button');
+            printBtn.id = 'btn-print';
+            printBtn.className = 'btn-print';
+            printBtn.innerHTML = '🖨️ Принтирай резултата';
+            printBtn.onclick = printResult;
+            document.getElementById('quiz-wrapper').insertBefore(printBtn, document.getElementById('btn-restart'));
+        }
+        printBtn.style.display = 'inline-block';
+
+        // Запазваме данни за печат
+        window._printData = { name, cls, totalSec, endTime, totalEarned, pct, grade, emoji, msg, tableRows, resBg, resCol, resBorder };
+
+        setTimeout(() => resultDiv.scrollIntoView({ behavior: 'smooth', block: 'start' }), 300);
+    }
+
+    // ── PRINT ──────────────────────────────────────────────────────────────────
+    function printResult() {
+        const d = window._printData;
+        const mins = Math.floor(d.totalSec/60);
+        const secs = d.totalSec % 60;
+
+        const bgColor = d.resBg.replace('var(--success-bg)','#dcfce7').replace('var(--warn-bg)','#fef3c7').replace('var(--error-bg)','#fee2e2');
+        const txtColor = d.resCol.replace('var(--success-text)','#166534').replace('var(--warn-text)','#92400e').replace('var(--error-text)','#991b1b');
+        const borderColor = d.resBorder.replace('var(--success-border)','#86efac').replace('var(--error-border)','#fca5a5').replace('var(--error-border)','#fca5a5').replace('#f59e0b','#fbbf24');
+        const tableFixed = d.tableRows
+            .replace(/var\(--success-bg\)/g,'#dcfce7').replace(/var\(--success-text\)/g,'#166534')
+            .replace(/var\(--warn-bg\)/g,'#fef3c7').replace(/var\(--warn-text\)/g,'#92400e')
+            .replace(/var\(--error-bg\)/g,'#fee2e2').replace(/var\(--error-text\)/g,'#991b1b');
+
+        // Премахваме стар overlay ако има
+        const old = document.getElementById('print-overlay');
+        if (old) old.remove();
+
+        const overlay = document.createElement('div');
+        overlay.id = 'print-overlay';
+        overlay.innerHTML = `
+<div class="pr-header">
+  <div class="pr-title">Теорема на Талес.<br>Свойство на ъглополовящите.<br>Подобни триъгълници.</div>
+  <div class="pr-meta">Геометрия · 9. клас<br>Идея: Валя Витковска<br>${d.endTime.toLocaleDateString('bg-BG')} г.</div>
+</div>
+<div class="pr-badge">📋 Разпечатка на резултата</div>
+<div class="pr-student">
+  <span class="pr-lbl">Ученик</span><span class="pr-val">${d.name}</span>
+  <span class="pr-lbl">Клас</span><span class="pr-val">${d.cls || '—'}</span>
+  <span class="pr-lbl">Предадено</span><span class="pr-val">${d.endTime.toLocaleDateString('bg-BG')} · ${d.endTime.toLocaleTimeString('bg-BG')}</span>
+  <span class="pr-lbl">Работно време</span><span class="pr-val">${mins} мин. ${secs} сек.</span>
+</div>
+<div class="pr-score" style="background:${bgColor};color:${txtColor};border-color:${borderColor}">
+  <div class="pr-emoji">${d.emoji}</div>
+  <div class="pr-pts">${d.totalEarned} / 40 точки (${d.pct}%)</div>
+  <div class="pr-grade">${d.grade}</div>
+  <div class="pr-msg">${d.msg}</div>
+</div>
+<table class="pr-table">
+  <tr><th>Задача</th><th>Верни полета</th><th>Точки</th></tr>
+  ${tableFixed}
+</table>
+<div class="pr-sigs">
+  <div class="pr-sig"><div class="pr-sigline"></div><div class="pr-siglbl">Подпис на ученика</div></div>
+  <div class="pr-sig"><div class="pr-sigline"></div><div class="pr-siglbl">Подпис на учителя</div></div>
+</div>
+<div class="pr-footer">
+  <span>Реализирано с Claude и Gemini</span>
+  <span>Геометрия · 9. клас · Подобие и пропорции</span>
+</div>`;
+        document.body.appendChild(overlay);
+        window.print();
+    }
+
+    // ── RESTART ────────────────────────────────────────────────────────────────
+    function restartQuiz() {
+        currentTaskIndex = 0;
+        const wrapper = document.getElementById('quiz-wrapper');
+        wrapper.innerHTML = '';
+        wrapper.style.display = 'none';
+        document.getElementById('cover-screen').style.display = 'flex';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+</script>
+</body>
+</html>
